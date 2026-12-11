@@ -5,20 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IELTS 단어 · 기록 보기</title>
 <style>
-  :root{--paper:#fbfaf7;--ink:#17181c;--muted:#8d8b86;--rule:#e4e1d9;--red:#cf342b}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
-    font-size:15px;line-height:1.55;padding:28px 18px 60px}
+  :root{--bg:#fff;--soft:#f2f4f6;--line:#e5e8eb;--ink:#191f28;--muted:#8b95a1;--blue:#3182f6}
+  @media (prefers-color-scheme: dark){:root{--bg:#17171c;--soft:#26262e;--line:#33333c;--ink:#f2f4f6;--muted:#9aa1ab;--blue:#4593fc}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+    font-size:15px;line-height:1.5;letter-spacing:-.01em;padding:28px 20px 60px}
   .wrap{max-width:720px;margin:0 auto}
-  h1{font-size:20px;margin:0 0 14px;font-weight:600}
+  h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:0 0 18px}
   .row{display:flex;gap:8px}
-  input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--rule);border-radius:2px;font:inherit;background:#fff}
-  button{padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:2px;font:inherit;cursor:pointer}
-  .msg{margin-top:12px;color:var(--muted);font-size:13px}
-  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
-  th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left}
-  th{color:var(--muted);font-weight:500;font-size:12px}
-  td.n{text-align:right;font-variant-numeric:tabular-nums}
-  .tag{font-size:11px;color:var(--muted)}
+  input{flex:1;min-width:0;height:50px;padding:0 16px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);font:inherit;outline:none}
+  button{height:50px;padding:0 18px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .msg{margin-top:14px;color:var(--muted);font-size:13.5px}
+  table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--bg)}
+  th,td{padding:13px 10px;border-bottom:1px solid var(--soft);text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  td{font-size:14px}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue)}
+  .tag{font-size:12px;color:var(--muted)}
+  tbody tr:last-child td{border-bottom:0}
 </style>
 </head>
 <body>
