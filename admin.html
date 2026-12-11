@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS 단어 · 기록 보기</title>
+<style>
+  :root{--paper:#fbfaf7;--ink:#17181c;--muted:#8d8b86;--rule:#e4e1d9;--red:#cf342b}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+    font-size:15px;line-height:1.55;padding:28px 18px 60px}
+  .wrap{max-width:720px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 14px;font-weight:600}
+  .row{display:flex;gap:8px}
+  input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--rule);border-radius:2px;font:inherit;background:#fff}
+  button{padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:2px;font:inherit;cursor:pointer}
+  .msg{margin-top:12px;color:var(--muted);font-size:13px}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left}
+  th{color:var(--muted);font-weight:500;font-size:12px}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>기록 보기</h1>
+  <div class="row">
+    <input id="pass" type="password" placeholder="관리자 비밀번호" autocomplete="current-password">
+    <button onclick="load()">불러오기</button>
+  </div>
+  <div class="msg" id="msg">비밀번호를 넣으면 최근 기록이 나옵니다.</div>
+  <div id="out"></div>
+</div>
+<script>
+const SB_URL='https://oyqrgflxlxppcxrisaay.supabase.co';
+const SB_KEY='sb_publishable_lCwTiESvwfTghFjdjTLL9Q_bAnJCAzy';
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));}
+function kst(iso){
+  try{ return new Date(iso).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); }
+  catch(e){ return iso; }
+}
+async function load(){
+  const pass=document.getElementById('pass').value;
+  const msg=document.getElementById('msg'), out=document.getElementById('out');
+  out.innerHTML=''; msg.textContent='불러오는 중…';
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/rpc/get_scores',{
+      method:'POST',
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({pass:pass})
+    });
+    const j=await r.json();
+    if(!r.ok){ msg.textContent='비밀번호가 맞지 않습니다.'; return; }
+    const rows=j||[];
+    if(!rows.length){ msg.textContent='아직 기록이 없습니다.'; return; }
+    msg.textContent=rows.length+'건';
+    let html='<table><thead><tr><th>닉네임</th><th>DAY</th><th>유형</th><th class="n">점수</th><th>시각</th></tr></thead><tbody>';
+    rows.forEach(function(x){
+      html+='<tr><td>'+esc(x.nickname||'—')+'</td><td>'+esc(x.day)+'</td><td class="tag">'+
+        (x.mode==='cloze'?'빈칸':'5지')+'</td><td class="n">'+esc(x.score)+'/'+esc(x.total)+'</td><td class="tag">'+esc(kst(x.created_at))+'</td></tr>';
+    });
+    out.innerHTML=html+'</tbody></table>';
+  }catch(e){ msg.textContent='불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.'; }
+}
+</script>
+</body>
+</html>
