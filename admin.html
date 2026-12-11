@@ -61,7 +61,7 @@ async function load(){
     let html='<table><thead><tr><th>닉네임</th><th>DAY</th><th>유형</th><th class="n">점수</th><th>시각</th></tr></thead><tbody>';
     rows.forEach(function(x){
       html+='<tr><td>'+esc(x.nickname||'—')+'</td><td>'+esc(x.day)+'</td><td class="tag">'+
-        (x.mode==='cloze'?'빈칸':'5지')+'</td><td class="n">'+esc(x.score)+'/'+esc(x.total)+'</td><td class="tag">'+esc(kst(x.created_at))+'</td></tr>';
+        (x.mode==='cloze'?'예문 빈칸':'뜻 고르기')+'</td><td class="n">'+esc(x.score)+'/'+esc(x.total)+'</td><td class="tag">'+esc(kst(x.created_at))+'</td></tr>';
     });
     out.innerHTML=html+'</tbody></table>';
   }catch(e){ msg.textContent='불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.'; }

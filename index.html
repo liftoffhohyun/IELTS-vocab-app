@@ -14,9 +14,9 @@
 
 <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
 <title>IELTS 7.0 빈출 단어</title>
-<meta name="description" content="IELTS 7.0 대비 빈출·고난도 단어 600개. 하루 20개, 5지선다와 빈칸 5지선다로 복습합니다.">
+<meta name="description" content="IELTS 7.0 대비 빈출·고난도 단어 600개. 하루 20개, 뜻 고르기와 예문 빈칸으로 복습합니다.">
 <meta property="og:title" content="IELTS 7.0 빈출 단어 600">
-<meta property="og:description" content="하루 20개, 30일. 5지선다와 빈칸 문제로 외웁니다.">
+<meta property="og:description" content="하루 20개, 30일. 뜻 고르기와 예문 빈칸으로 외웁니다.">
 <meta property="og:type" content="website">
 <style>
   :root{
@@ -257,7 +257,7 @@ function renderHome(){
   let rows='';
   DATA.days.forEach(d=>{
     const a=store.get('best:'+d.day+':w2m'), b=store.get('best:'+d.day+':cloze');
-    const sc='5지 '+(a?a+'/20':'—')+' · 빈칸 '+(b?b+'/20':'—');
+    const sc='뜻 고르기 '+(a?a+'/20':'—')+' · 예문 빈칸 '+(b?b+'/20':'—');
     rows+='<button class="day" onclick="openDay('+d.day+')">'+
       '<span class="n">'+String(d.day).padStart(2,'0')+'</span>'+
       '<span class="m"><span class="t">DAY '+String(d.day).padStart(2,'0')+'</span>'+
@@ -291,10 +291,10 @@ function openDay(day){
     '<div class="key">'+rows+'</div>'+
     '<div style="margin-top:22px">'+
       '<button class="mode" onclick="startQuiz('+day+',\'w2m\')">'+
-        '<span class="mt">5지선다</span><span class="ms">단어를 보고 알맞은 뜻 고르기 · 20문제</span>'+
+        '<span class="mt">뜻 고르기</span><span class="ms">단어를 보고 알맞은 뜻을 고릅니다 · 20문제</span>'+
         '<span class="mb">'+(a?a+' / 20':'아직 기록 없음')+'</span></button>'+
       '<button class="mode" onclick="startQuiz('+day+',\'cloze\')">'+
-        '<span class="mt">빈칸 5지선다</span><span class="ms">예문 속 빈칸에 들어갈 단어 고르기 · 20문제</span>'+
+        '<span class="mt">예문 빈칸</span><span class="ms">예문 속 빈칸에 들어갈 단어를 고릅니다 · 20문제</span>'+
         '<span class="mb">'+(b?b+' / 20':'아직 기록 없음')+'</span></button>'+
     '</div>'+
     '<div class="lede" style="margin-top:14px">1–10번은 기본 단어, 11–20번은 고난도 단어예요.</div>';
@@ -361,11 +361,11 @@ function renderQuiz(){
   });
   const ok=q.answers[q.idx]&&q.answers[q.idx].ok;
   const tag=it.d==='h'?'<span class="tag">고난도</span>':'';
-  const head=q.mode==='w2m'?'뜻 고르기':'빈칸 채우기';
+  const head=q.mode==='w2m'?'뜻 고르기':'예문 빈칸';
   const prompt=q.mode==='w2m'
     ? '<div class="word">'+esc(it.w)+'<button class="spk" data-w="'+esc(it.w)+'" aria-label="발음 듣기">'+SPK+'</button></div><div class="pos">'+esc(it.p)+'</div>'
     : '<div class="sent">'+esc(it.bz)+'<button class="spk" data-w="'+esc(it.w)+'" aria-label="발음 듣기">'+SPK+'</button></div><div class="pos">'+esc(it.p)+' · 빈칸에 들어갈 단어</div>';
-  app.innerHTML=dayBar('Day '+String(q.day).padStart(2,'0')+(q.mode==='w2m'?' · 5지선다':' · 빈칸'),(q.idx+1)+' / '+q.items.length)+
+  app.innerHTML=dayBar('Day '+String(q.day).padStart(2,'0')+(q.mode==='w2m'?' · 뜻 고르기':' · 예문 빈칸'),(q.idx+1)+' / '+q.items.length)+
     '<div class="omr">'+omr+'</div>'+
     '<div class="q"><div class="no">QUESTION '+(q.idx+1)+' · '+head+' '+tag+'</div>'+prompt+'</div>'+
     '<div class="opts">'+optsHtml+'</div>'+
@@ -425,7 +425,7 @@ function renderResult(){
   });
   const missed=[];
   q.answers.forEach((a,i)=>{ if(a&&!a.ok) missed.push(i); });
-  app.innerHTML=dayBar('Day '+String(q.day).padStart(2,'0')+' 결과'+(q.mode==='w2m'?' · 5지선다':' · 빈칸'),'')+
+  app.innerHTML=dayBar('Day '+String(q.day).padStart(2,'0')+' 결과'+(q.mode==='w2m'?' · 뜻 고르기':' · 예문 빈칸'),'')+
     '<div class="kicker">Score</div>'+
     '<div class="score">'+right+' / '+total+'</div>'+
     '<div class="lede">'+resultLine(right,total)+'</div>'+
